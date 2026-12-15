@@ -9489,6 +9489,10 @@ bool IRInst::mightHaveSideEffects(
     case kIROp_CastEnumToInt:
     case kIROp_CastIntToEnum:
     case kIROp_EnumCast:
+    // A `(void)value` discard only exists to mark the operand as intentionally
+    // unused; it produces nothing, so any side effects live in the operand's own
+    // defining instructions, never in the cast itself.
+    case kIROp_CastToVoid:
     case kIROp_ConstexprIntCast:
     case kIROp_ConstexprCastIntToFloat:
     case kIROp_ConstexprCastFloatToInt:
